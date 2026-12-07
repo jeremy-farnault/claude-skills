@@ -16,22 +16,23 @@ Skip "Longer horizon" items unless one is dated within 7 days.
 
 ## §2 News selection
 
-Segment order: Sweden → Aira markets → Finance → France / NZ / Japan → Work tech → Hobbies.
-The bar for each segment is in the Interest Profile.
+Segment order: **Breaking** → Sweden → Aira markets → Finance → France / NZ / Japan → Work tech → Hobbies.
+The bar for each segment, Breaking included, is in the Interest Profile.
 
 1. **Segment:** start from the feed's or label's segment; move an Item when its topic belongs elsewhere.
 2. **Cluster:** the same story from several sources becomes one story with all its sources, combining their facts.
 3. **Repeat check:** compare with `chapters` and `dropped` in the last 7 logs. Covered with nothing new → drop ("covered MM-DD"). Covered but it moved → keep as an Update (one sentence).
 4. **Bar test:** each story must pass its segment's bar, fit the profile, and respect the feedback log (recent lessons weigh more). Test it by asking whether you could say why it matters to Jérémy. That sentence is only for the test. Don't say it in the script unless the Style notes ask for it.
-5. **Guard:** more than about 6 stories in one segment → raise the bar, don't keep them all. There's no overall length cap.
-6. **Full story:** for each kept RSS story:
+5. **Breaking:** after the bar test, ask of every kept story whether it passes the profile's Breaking bar (it changes what Jérémy should do or watch for today or in the next few days). If so, move it to `breaking` and take it out of its segment. Usually zero, rarely more than two: when in doubt, it stays in its segment. A repeat is never breaking unless it moved in a way that hits the bar.
+6. **Guard:** more than about 6 stories in one segment → raise the bar, don't keep them all. There's no overall length cap.
+7. **Full story:** for each kept RSS story:
    - Fetch the article.
    - Google News links (`news.google.com/rss/articles/…`) are redirects. Web-search the headline to find the publisher's article and log that URL instead.
    - Paywalled, blocked or failing → keep the feed summary and web-search the headline for other outlets' coverage. Combine their facts and add their URLs to `sources`.
    - Nothing more turned up → tell the story with what you have, silently.
    - Searches carry the story's headline and keywords only, never Tracking content.
    - Newsletters are already full text.
-7. **Every drop gets a reason:**
+8. **Every drop gets a reason:**
    - On-topic near misses (cut by the bar, the guard or the repeat check) go into frontmatter `dropped`. The repeat check reads them.
    - Every other dropped Item goes into the log's `## Dropped` section, one line each, grouped by segment: `- [title](url) · reason`.
    - Group obvious noise in one line with a count ("12 SVT local crime and sports briefs · local, no Stockholm angle").
@@ -41,7 +42,8 @@ The bar for each segment is in the Interest Profile.
 
 - **Host:** a casual podcast host talking to Jérémy. Warm, contractions, light humour where it fits ("Right, Sweden. Big one this morning…"). Casual is not padding: no filler, no hype.
 - **English**, whatever the source language. Swedish names useful at work stay (Riksbanken, Skatteverket).
-- **Opening (about 15 s):** the date, then a rundown with the estimated length (150 words a minute), story counts per segment, and which segments are empty.
+- **Opening (about 15 s):** the date, then a rundown with the estimated length (150 words a minute), story counts per segment, and which segments are empty. If there is breaking news, say so in the rundown ("one breaking item right after your day").
+- **Breaking (right after Your day):** only when it has stories. Announce it as breaking ("Before the news, one thing you really need to know."). Lead each story with what changes for him and when (date, time, place), then what happened. Up to 4 sentences, never an Update. No breaking stories → skip the segment entirely, no "nothing breaking" line.
 - **Segments:** a spoken signpost each ("Next: Sweden."). An empty segment gets one line.
 - **Story:** headline sentence → 2–4 sentences on what happened. An Update is one sentence.
 - **Closing:** "That's it." plus anything from "Your day" that needs an action today. Then sign off.
@@ -66,7 +68,7 @@ window: { from: <ISO>, to: <ISO> }
 estimatedMinutes: 11
 errors: []
 chapters:
-  - segment: sweden            # your-day | sweden | aira | finance | world | tech | hobbies
+  - segment: sweden            # your-day | breaking | sweden | aira | finance | world | tech | hobbies
     title: "..."
     sources: [https://...]
     update: false
@@ -84,6 +86,11 @@ Previous: [[YYYY-MM-DD]] · [[Tracking]] · [[Interest Profile]]
 
 ## Your day
 <script as spoken>
+
+## Breaking
+<script as spoken, only when it has stories>
+
+Sources: [title](url)
 
 ## Sweden
 <script as spoken>
