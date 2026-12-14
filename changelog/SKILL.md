@@ -8,7 +8,7 @@ description: Bring the apps' public changelogs up to date from the commits since
 - Apps repo: `~/Projects/jeremy-farnault-apps/` (in a cloud session, wherever it's cloned).
   - Entries: `packages/changelog/src/entries/<app>.ts`, one file per app; `shared.ts` for `apps: "all"`.
   - Entry shape and app ids: `packages/changelog/src/types.ts`.
-  - Checkpoint: `reviewedThrough` in `packages/changelog/src/checkpoint.ts`, the last commit reviewed (`null` = never run).
+  - Checkpoint: `reviewedThrough` in `changelog-checkpoint.json` at the repo root, the last commit reviewed (`null` = never run). It sits outside `@jf/changelog` so moving it rebuilds no app on Vercel.
   - **What makes a good entry:** the *Changelog* section of the repo's `CLAUDE.md`. Read it every run; it's the source of truth, not this file.
 - Vault: `~/Projects/documentation/personal/01_Projects/Monorepo/<App>/`: `Specs/`, `Bugs/`, `Chores/`, with `status: done` and a `done:` date in their frontmatter.
 
