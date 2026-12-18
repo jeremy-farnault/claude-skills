@@ -31,7 +31,7 @@ Editorial rules, script style and the episode-log template: [REFERENCE.md](REFER
 3. **Collect, in parallel:** the three scripts (ICS URL from `Sources.md`; weather twice: today and tomorrow), and Gmail. For Gmail, `list_labels`, keep names starting `Podcast/`, and for each search `label:podcast-<name> after:<YYYY/MM/DD of since>`. Drop messages older than `since`. Read each with `get_thread` and split it into Items, one per story. A failing input is recorded in `errors`; never stop.
 4. **Your day** (REFERENCE §1): overdue → meetings → prep links → due today and next 7 days → weather (today's ride home, tomorrow's ride to work). No proposed dates.
 5. **News** (REFERENCE §2): segment → cluster → repeat check → bar test → breaking check (stories that change what he should do today or soon jump to a Breaking segment right after Your day) → full story for each kept one (fetch, or web search when blocked) → log every drop with a reason.
-6. **Write the script** (REFERENCE §3). Send it as **one message containing only the script**. Errors go in the log's `errors`, never in chat or the script.
+6. **Write the script** (REFERENCE §3). Send it as **one message containing only the script**, the only chat output of the whole run. Errors go in the log's `errors`, never in chat or the script.
 7. **Log** to `Log/YYYY-MM-DD.md` (REFERENCE §4). Commit `Daily Podcast: episode YYYY-MM-DD` with only that file, on `main`. Push with `git push origin HEAD:main`, even if the session runs on a `claude/*` branch, so the next run sees this episode. If the push to main is refused, push the branch and tell Jérémy it needs merging. Without the merge, the next episode loses its window.
 
 ## Process: feedback
@@ -51,6 +51,7 @@ Runs on `/briefing feedback [date]`, or on any reply after an episode in the sam
 
 ## Rules
 
+- **Silent build.** While making an episode, write nothing in chat: no progress updates, no "collecting…", no "committing…", even when the harness asks for a status line. The only chat output of `/briefing` is the script itself (Jérémy may have it read aloud, so anything before it delays the episode).
 - Gmail is read-only and limited to `Podcast/*` labels: never send, draft, label, archive, delete or mark.
 - Never print the ICS link in chat, the script or a log.
 - Never put Tracking content or people's names into web searches, fetched URLs or any outside call. Story headlines and keywords are fine to search.
